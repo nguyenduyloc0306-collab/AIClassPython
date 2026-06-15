@@ -11,6 +11,10 @@ from algorithms.ids import IDSAlgorithm
 from algorithms.greedy import GreedyAlgorithm
 from algorithms.astar import AStarAlgorithm
 from algorithms.local_beam import LocalBeamAlgorithm
+from algorithms.ucs import UCSAlgorithm
+from algorithms.hill_climbing import HillClimbingAlgorithm
+from algorithms.idastar import IDAStarAlgorithm
+from algorithms.andor import AndOrGraphAlgorithm
 
 from utils.puzzle_utils import move, copy_state
 
@@ -57,7 +61,7 @@ root = tk.Tk()
 
 root.title("8 Puzzle Solver")
 
-root.geometry("1200x700")
+root.geometry("1200x900")
 
 
 # ==========================
@@ -168,7 +172,7 @@ output.place(
 
 algorithm_box = ttk.Combobox(
     root,
-    values=["BFS", "DFS", "IDS", "Greedy", "A*", "Local Beam"]
+    values=["BFS", "DFS", "IDS", "UCS", "Greedy", "A*", "IDA*", "Hill Climbing", "Local Beam", "AND-OR"]
 )
 
 algorithm_box.current(0)
@@ -337,6 +341,15 @@ def run_search():
             algorithm = AStarAlgorithm()
         case "Local Beam":
             algorithm = LocalBeamAlgorithm()
+        case "UCS":
+            algorithm = UCSAlgorithm()
+        case "Hill Climbing":
+            algorithm = HillClimbingAlgorithm()
+        case "IDA*":
+            algorithm = IDAStarAlgorithm()
+        case "AND-OR":
+            algorithm = AndOrGraphAlgorithm()
+
 
     output.delete(
         "1.0",
@@ -348,10 +361,7 @@ def run_search():
         "Running...\n"
     )
 
-    result = algorithm.solve(
-        start,
-        goal
-    )
+    result = algorithm.solve(start, goal)
 
     output.delete(
         "1.0",
@@ -414,6 +424,7 @@ random_goal_btn.place(
     x=740,
     y=425
 )
+
 
 #==============#
 #SPEED CONTROL#

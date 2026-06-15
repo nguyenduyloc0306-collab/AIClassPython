@@ -118,3 +118,20 @@ def is_solvable(start, goal):
         ==
         goal_inv % 2
     )
+
+def board_to_string(state):
+
+    text = ""
+
+    for row in state:
+
+        for value in row:
+
+            if value == 0:
+                text += "_ "
+            else:
+                text += str(value) + " "
+
+        text += "\n"
+
+    return text
